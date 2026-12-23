@@ -6,51 +6,8 @@ English | [日本語](README.ja.md)
 <img src=".github/readme/figure.en.png" alt="The shared navigation bar of the TurboWarp Kamishibai sites (app, documents, workshops, works, downloads; Japanese only)" width="1000">
 <!-- /readme-figure -->
 
-Shared site navigation contract, renderer, and shell assets for the TurboWarp-Kamishibai site family.
+## Migration
 
-This repository is the source of truth for the navigation shared by:
+Shared navigation now lives in [TurboWarp Plus Site Header](https://github.com/kubohiroya/turbowarp-plus-site-header). Existing releases of this package remain available for projects that pin them.
 
-- `kubohiroya/turbowarp-kamishibai-app`
-- `kubohiroya/turbowarp-kamishibai-docs`
-- `kubohiroya/turbowarp-kamishibai-samples`
-
-This package was published as `@kubohiroya/tm-kamishibai-site-navigation` up to 0.1.0. Contract 2.0.0
-renames the site keys to `turbowarp-kamishibai-app`, `turbowarp-kamishibai-docs`, and
-`turbowarp-kamishibai-samples`, and points every link at the renamed repositories and sites.
-
-## Usage
-
-Install the package in a consuming site repository.
-
-```sh
-pnpm add -D @kubohiroya/turbowarp-kamishibai-site-navigation
-```
-
-Render or replace navigation from TypeScript build scripts.
-
-```ts
-import {
-  NAVIGATION_CONTRACT,
-  SITE_SHELL_CSS_URL,
-  replaceSiteNavigation,
-} from "@kubohiroya/turbowarp-kamishibai-site-navigation";
-```
-
-`SITE_SHELL_CSS_URL` points to the packaged `site-shell.css` asset. Consumers that publish a static
-site should copy that file into their site output during build.
-
-## Development
-
-Use TypeScript for source files. JavaScript and declaration files are build output only.
-
-```sh
-pnpm install
-pnpm verify
-```
-
-## Release Flow
-
-1. Update the TypeScript source, `src/navigation-contract.json`, or `src/site-shell.css`.
-2. Run `pnpm verify`.
-3. Publish a new package version.
-4. Update each consuming repository to the exact package version.
+Install `@kubohiroya/turbowarp-plus-site-header@0.2.0` or a compatible later version. Import `renderSiteHeader`, `NAVIGATION_CONTRACT` and `SITE_SHELL_CSS_URL` from `@kubohiroya/turbowarp-plus-site-header/kamishibai`. For an existing full header use `replaceSiteHeader(html, { site, pathname, assetBase })`; it replaces the header and preserves the document’s skip link. Copy the stylesheet into the static output. The two menu levels are rendered at build time.
