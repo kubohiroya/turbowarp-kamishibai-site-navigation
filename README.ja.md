@@ -6,51 +6,8 @@
 <img src=".github/readme/figure.ja.png" alt="TurboWarp紙芝居の各サイトに共通のナビゲーションバー（トップ・ドキュメント・ワークショップ・作品・ダウンロード）" width="1000">
 <!-- /readme-figure -->
 
-TurboWarp-Kamishibai のサイト群で共有する、ナビゲーションの契約・renderer・shell assetです。
+## 移行先
 
-このリポジトリは、次のサイトが共有するナビゲーションのsource of truthです。
+共通ナビゲーションの保守先は [TurboWarp Plus Site Header](https://github.com/kubohiroya/turbowarp-plus-site-header) です。既存プロジェクトが固定している公開版は引き続き取得できます。
 
-- `kubohiroya/turbowarp-kamishibai-app`
-- `kubohiroya/turbowarp-kamishibai-docs`
-- `kubohiroya/turbowarp-kamishibai-samples`
-
-このpackageは0.1.0まで`@kubohiroya/tm-kamishibai-site-navigation`として公開していました。contract 2.0.0で
-site keyを`turbowarp-kamishibai-app`、`turbowarp-kamishibai-docs`、`turbowarp-kamishibai-samples`へ改名し、
-すべてのlinkを改名後のリポジトリとサイトへ向けています。
-
-## 使い方
-
-利用側のサイトリポジトリへpackageをインストールします。
-
-```sh
-pnpm add -D @kubohiroya/turbowarp-kamishibai-site-navigation
-```
-
-TypeScriptのbuild scriptからナビゲーションを生成または置換します。
-
-```ts
-import {
-  NAVIGATION_CONTRACT,
-  SITE_SHELL_CSS_URL,
-  replaceSiteNavigation,
-} from "@kubohiroya/turbowarp-kamishibai-site-navigation";
-```
-
-`SITE_SHELL_CSS_URL`はpackageに同梱した`site-shell.css`を指します。静的サイトを公開する利用側は、
-build時にこのファイルをサイトの出力へコピーしてください。
-
-## 開発
-
-source fileにはTypeScriptを使います。JavaScriptと型宣言fileはbuild出力のみです。
-
-```sh
-pnpm install
-pnpm verify
-```
-
-## リリース手順
-
-1. TypeScript source、`src/navigation-contract.json`、`src/site-shell.css`のいずれかを更新する。
-2. `pnpm verify`を実行する。
-3. 新しいpackage versionを公開する。
-4. 利用側の各リポジトリを、その正確なpackage versionへ更新する。
+`@kubohiroya/turbowarp-plus-site-header@0.2.0` 以降の互換版をインストールし、`/kamishibai` から `renderSiteHeader`、`NAVIGATION_CONTRACT`、`SITE_SHELL_CSS_URL` を読み込みます。既存のヘッダーを差し替える場合は `replaceSiteHeader(html, { site, pathname, assetBase })` を使います。本文へのスキップリンクを維持し、ビルド時に二階層のメニューを生成します。配布先には共通CSSをコピーしてください。
